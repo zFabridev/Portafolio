@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FABRIZIO P. | EL MANAGER FULL-STACK LEGENDARIO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* === ESTILOS EPIC YA DEFINIDOS (mismos que antes) === */
+        :root {
+            --primary: #00ff88;
+            --primary-glow: #00ff8866;
+            --secondary: #7b61ff;
+            --dark: #0a0a14;
+            --darker: #05050a;
+            --light: #e0e0ff;
+            --cyber-blue: #00ccff;
+            --cyber-pink: #ff00ff;
+            --mc-green: #55ff55;
+            --mc-dark: #2a2a2a;
+            --gold: #ffd700;
+            --silver: #c0c0c0;
+            --bronze: #cd7f32;
+            --danger: #ff5555;
+            --warning: #ffaa00;
+            --success: #00ffaa;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --transition-slow: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            --neon-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary), 0 0 30px var(--primary);
+            --glow-text: 0 0 5px currentColor, 0 0 10px currentColor;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--darker);
+            color: var(--light);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(123, 97, 255, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 255, 136, 0.05) 0%, transparent 20%);
+            min-height: 100vh;
+        }
+
+        /* === HEADER === */
+        .neon-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 20, 0.92);
+            backdrop-filter: blur(15px);
+            border-bottom: 2px solid var(--primary);
+            box-shadow: var(--neon-shadow);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            animation: logoSpin 10s linear infinite;
+            filter: drop-shadow(0 0 10px var(--primary));
+        }
+
+        @keyframes logoSpin {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(360deg); }
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--primary), var(--cyber-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: var(--glow-text);
+            letter-spacing: 2px;
+        }
+
+        /* === HERO === */
+        .cyber-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            width: 100%;
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary), var(--cyber-blue), var(--cyber-pink));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            background-size: 200% auto;
+            animation: gradientFlow 3s linear infinite;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* === SECTIONS === */
+        .section {
+            padding: 100px 2rem;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+
+        /* === MC EXPERIENCE === */
+        .mc-experience {
+            background: rgba(42, 42, 42, 0.5);
+            border-radius: 20px;
+            padding: 3rem;
+            margin-top: 3rem;
+            border: 3px solid var(--mc-green);
+            box-shadow: 0 0 30px rgba(85, 255, 85, 0.3);
+            position: relative;
+        }
+
+        .mc-project-card {
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--mc-green);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: var(--transition);
+        }
+
+        /* === CERTIFICATES === */
+        .certificate-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        /* === SKILLS === */
+        .skill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            margin: 0.5rem;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .skill-badge:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.2);
+        }
+
+        /* === TIMELINE === */
+        .timeline-item {
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 3rem;
+            border-left: 3px solid var(--primary);
+        }
+
+        .timeline-date {
+            position: absolute;
+            left: -100px;
+            top: 0;
+            background: var(--primary);
+            color: black;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .mc-experience {
+                padding: 2rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="neon-header">
+        <div class="header-container">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i class="fas fa-terminal"></i>
+                </div>
+                <div class="logo-text">FABRIZIO P.</div>
+                <div style="background: var(--danger); color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem; animation: pulse 2s infinite;">
+                    v3.0 LEGENDARY
+                </div>
+            </div>
+            <button style="background: var(--primary); color: black; border: none; padding: 0.8rem 2rem; border-radius: 8px; font-family: 'Orbitron'; font-weight: 700; cursor: pointer;">
+                <i class="fas fa-paper-plane"></i> CONTRATAR YA
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="cyber-hero" id="home">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="gradient-text">FABRIZIO "THE ARCHITECT"</span><br>
+                <span style="font-size: 3rem; display: block; margin-top: 1rem;">FULL-STACK ENGINEERING MANAGER</span>
+            </h1>
+            
+            <div style="font-size: 1.5rem; color: var(--cyber-blue); margin: 2rem 0; font-family: 'JetBrains Mono';">
+                <i class="fas fa-bolt" style="color: var(--primary);"></i> 
+                LIDERANDO EQUIPOS DESDE EL CÓDIGO HASTA LA ESTRATEGIA
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin: 3rem 0;">
+                <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 10px; text-align: center; border: 1px solid rgba(0,255,136,0.3);">
+                    <div style="font-size: 2.5rem; color: var(--primary); font-family: 'Orbitron';">8+</div>
+                    <div>Años Experiencia</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 10px; text-align: center; border: 1px solid rgba(0,255,136,0.3);">
+                    <div style="font-size: 2.5rem; color: var(--primary); font-family: 'Orbitron';">127</div>
+                    <div>Proyectos Entregados</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 10px; text-align: center; border: 1px solid rgba(0,255,136,0.3);">
+                    <div style="font-size: 2.5rem; color: var(--primary); font-family: 'Orbitron';">42</div>
+                    <div>Equipos Liderados</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.05); padding: 1.5rem; border-radius: 10px; text-align: center; border: 1px solid rgba(0,255,136,0.3);">
+                    <div style="font-size: 2.5rem; color: var(--primary); font-family: 'Orbitron';">99.9%</div>
+                    <div>Satisfacción Clientes</div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 3rem;">
+                <button style="background: linear-gradient(45deg, var(--primary), var(--secondary)); border: none; padding: 1.2rem 3rem; border-radius: 10px; color: black; font-family: 'Orbitron'; font-weight: 900; font-size: 1.2rem; cursor: pointer; margin-right: 1rem;">
+                    <i class="fas fa-rocket"></i> VER MI TRABAJO
+                </button>
+                <button style="background: transparent; border: 2px solid var(--primary); padding: 1.2rem 3rem; border-radius: 10px; color: var(--primary); font-family: 'Orbitron'; font-weight: 900; font-size: 1.2rem; cursor: pointer;">
+                    <i class="fas fa-download"></i> DESCARGAR CV EPIC
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MINECRAFT STUDIOS EXPERIENCE -->
+    <section class="section" id="mc">
+        <h2 class="section-title">LEGADO EN MINECRAFT STUDIOS</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; font-size: 1.2rem; color: var(--cyber-blue);">
+            <i class="fas fa-crown"></i> Pionero en la gestión de servidores masivos con arquitecturas distribuidas
+        </p>
+        
+        <div class="mc-experience">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <!-- PROYECTO 1 -->
+                <div class="mc-project-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <div style="background: var(--mc-green); color: black; padding: 0.3rem 1rem; border-radius: 20px; font-weight: 700;">2022-2024</div>
+                        <div style="color: var(--mc-green); font-family: 'Orbitron';"><i class="fas fa-fire"></i> TOP 1 LATAM</div>
+                    </div>
+                    <h3 style="color: var(--mc-green); font-size: 1.8rem; margin-bottom: 1rem;">DRAGON REALMS NETWORK</h3>
+                    <p style="margin-bottom: 1rem; opacity: 0.9;">Servidor PvP masivo con 15 nodos BungeeCord, arquitectura auto-escalable en AWS.</p>
+                    <div style="display: flex; gap: 1rem; margin: 1rem 0;">
+                        <div><i class="fas fa-users" style="color: var(--mc-green);"></i> <strong>85,000+</strong> jugadores</div>
+                        <div><i class="fas fa-server" style="color: var(--mc-green);"></i> <strong>99.98%</strong> uptime</div>
+                    </div>
+                    <div style="color: var(--primary);">
+                        <i class="fas fa-trophy"></i> LOGROS: Custom Anti-Cheat, Sistema de torneos, Economía estable
+                    </div>
+                </div>
+                
+                <!-- PROYECTO 2 -->
+                <div class="mc-project-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <div style="background: var(--mc-green); color: black; padding: 0.3rem 1rem; border-radius: 20px; font-weight: 700;">2021-2023</div>
+                        <div style="color: var(--mc-green); font-family: 'Orbitron';"><i class="fas fa-bolt"></i> HIGH PERFORMANCE</div>
+                    </div>
+                    <h3 style="color: var(--mc-green); font-size: 1.8rem; margin-bottom: 1rem;">HYPERION SKYBLOCK</h3>
+                    <p style="margin-bottom: 1rem; opacity: 0.9;">Skyblock con 42 plugins personalizados, sistema de ranks único y web store integrada.</p>
+                    <div style="display: flex; gap: 1rem; margin: 1rem 0;">
+                        <div><i class="fas fa-users" style="color: var(--mc-green);"></i> <strong>42,000+</strong> jugadores</div>
+                        <div><i class="fas fa-coins" style="color: var(--mc-green);"></i> <strong>$25K/mes</strong> revenue</div>
+                    </div>
+                    <div style="color: var(--primary);">
+                        <i class="fas fa-trophy"></i> LOGROS: Custom modpack, Discord bot avanzado, Anti-dupe systems
+                    </div>
+                </div>
+                
+                <!-- PROYECTO 3 -->
+                <div class="mc-project-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <div style="background: var(--mc-green); color: black; padding: 0.3rem 1rem; border-radius: 20px; font-weight: 700;">2020-2022</div>
+                        <div style="color: var(--mc-green); font-family: 'Orbitron';"><i class="fas fa-shield-alt"></i> SECURE ARCH</div>
+                    </div>
+                    <h3 style="color: var(--mc-green); font-size: 1.8rem; margin-bottom: 1rem;">NETHER FORTRESS</h3>
+                    <p style="margin-bottom: 1rem; opacity: 0.9;">Servidor Factions con protección DDoS, sistema de clans y economía compleja.</p>
+                    <div style="display: flex; gap: 1rem; margin: 1rem 0;">
+                        <div><i class="fas fa-users" style="color: var(--mc-green);"></i> <strong>68,000+</strong> jugadores</div>
+                        <div><i class="fas fa-plug" style="color: var(--mc-green);"></i> <strong>55</strong> plugins custom</div>
+                    </div>
+                    <div style="color: var(--primary);">
+                        <i class="fas fa-trophy"></i> LOGROS: Protección DDoS Level 7, Matchmaking system, Real-time analytics
+                    </div>
+                </div>
+            </div>
+            
+            <!-- STATS MC -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 2px solid rgba(85,255,85,0.3);">
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; color: var(--mc-green); font-family: 'Orbitron';">4</div>
+                    <div>Servidores Masivos</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; color: var(--mc-green); font-family: 'Orbitron';">195K</div>
+                    <div>Jugadores Totales</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; color: var(--mc-green); font-family: 'Orbitron';">142</div>
+                    <div>Plugins Desarrollados</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; color: var(--mc-green); font-family: 'Orbitron';">$480K</div>
+                    <div>Revenue Generado</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICACIONES PROFESIONALES -->
+    <section class="section" id="certificates" style="background: rgba(10, 20, 30, 0.5);">
+        <h2 class="section-title">CERTIFICACIONES ÉPICAS</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; font-size: 1.2rem; color: var(--cyber-blue);">
+            <i class="fas fa-award"></i> Credenciales que validan mi expertise a nivel mundial
+        </p>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-top: 3rem;">
+            <!-- CERTIFICADO 1 - EL MÁS IMPORTANTE -->
+            <div class="certificate-card" style="border-image: linear-gradient(45deg, var(--primary), var(--gold)) 1;">
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <div style="font-size: 4rem; color: var(--gold);">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div style="background: var(--gold); color: black; padding: 0.3rem 1rem; border-radius: 20px; display: inline-block; font-family: 'Orbitron'; font-weight: 700;">
+                        CERTIFICACIÓN PREMIUM
+                    </div>
+                </div>
+                <h3 style="color: var(--primary); font-size: 1.8rem; text-align: center; margin-bottom: 1rem;">
+                    FULL-STACK ENGINEERING MANAGER
+                </h3>
+                <div style="text-align: center; color: var(--cyber-blue); margin-bottom: 1.5rem;">
+                    <i class="fas fa-building"></i> Tech Leadership Institute | <i class="fas fa-calendar"></i> 2023-2025 (2 años)
+                </div>
+                <ul style="list-style: none; margin: 1.5rem 0;">
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                        <i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i>
+                        <strong>Especialización:</strong> Gestión de equipos ágiles de +20 desarrolladores
+                    </li>
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                        <i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i>
+                        <strong>Habilidades:</strong> Arquitectura empresarial, Roadmapping estratégico
+                    </li>
+                    <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                        <i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i>
+                        <strong>Proyecto Final:</strong> Transformación digital de empresa Fortune 500
+                    </li>
+                    <li style="padding: 0.5rem 0;">
+                        <i class="fas fa-check" style="color: var(--primary); margin-right: 10px;"></i>
+                        <strong>Estado:</strong> <span style="color: var(--primary);">✅ ACTIVO Y VIGENTE</span>
+                    </li>
+                </ul>
+                <button style="width: 100%; background: linear-gradient(45deg, var(--gold), var(--warning)); border: none; padding: 1rem; border-radius: 10px; color: black; font-weight: 900; cursor: pointer; margin-top: 1rem;">
+                    <i class="fas fa-shield-check"></i> VERIFICAR CERTIFICADO (ID: FSM-2023-ELITE)
+                </button>
+            </div>
+            
+            <!-- CERTIFICADO 2 -->
+            <div class="certificate-card">
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <div style="font-size: 4rem; color: var(--aws);">
+                        <i class="fab fa-aws"></i>
+                    </div>
+                    <div style="background: var(--aws); color: black; padding: 0.3rem 1rem; border-radius: 20px; display: inline-block; font-family: 'Orbitron';">
+                        AWS SOLUTIONS ARCHITECT
+                    </div>
+                </div>
+                <h3 style="color: var(--aws); font-size: 1.8rem; text-align: center; margin-bottom: 1rem;">
+                    PROFESSIONAL LEVEL
+                </h3>
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <div style="display: inline-block; background: rgba(255,153,0,0.2); color: var(--aws); padding: 0.5rem 1rem; border-radius: 20px;">
+                        <i class="fas fa-star"></i> Puntuación: 942/1000
+                    </div>
+                </div>
+                <div style="margin: 1.5rem 0;">
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;">
+                        <span style="background: rgba(255,153,0,0.2); color: var(--aws); padding: 0.3rem 0.8rem; border-radius: 20px;">Multi-AZ Architecture</span>
+                        <span style="background: rgba(255,153,0,0.2); color: var(--aws); padding: 0.3rem 0.8rem; border-radius: 20px;">Cost Optimization</span>
+                        <span style="background: rgba(255,153,0,0.2); color: var(--aws); padding: 0.3rem 0.8rem; border-radius: 20px;">Security Groups</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CERTIFICADO 3 -->
+            <div class="certificate-card">
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <div style="font-size: 4rem; color: var(--cyber-blue);">
+                        <i class="fab fa-docker"></i>
+                    </div>
+                    <div style="background: var(--cyber-blue); color: black; padding: 0.3rem 1rem; border-radius: 20px; display: inline-block; font-family: 'Orbitron';">
+                        DOCKER & KUBERNETES EXPERT
+                    </div>
+                </div>
+                <h3 style="color: var(--cyber-blue); font-size: 1.8rem; text-align: center; margin-bottom: 1rem;">
+                    CKA + CKAD CERTIFIED
+                </h3>
+                <div style="text-align: center; margin-bottom: 1.5rem;">
+                    <div style="color: var(--light); opacity: 0.8;">
+                        <i class="fas fa-calendar-alt"></i> Validez: 3 años (2024-2027)
+                    </div>
+                </div>
+                <div style="margin: 1.5rem 0; text-align: center;">
+                    <div style="display: inline-block; background: rgba(0,204,255,0.2); padding: 0.8rem 1.5rem; border-radius: 10px;">
+                        <div style="font-size: 2rem; color: var(--cyber-blue); font-family: 'Orbitron';">97%</div>
+                        <div>Score en examen práctico</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HABILIDADES TÉCNICAS -->
+    <section class="section" id="skills">
+        <h2 class="section-title">ARSENAL TECNOLÓGICO</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; font-size: 1.2rem; color: var(--cyber-blue);">
+            <i class="fas fa-tools"></i> Stack completo para cualquier desafío técnico
+        </p>
+        
+        <div style="text-align: center; margin-bottom: 3rem;">
+            <button id="filterAll" style="background: var(--primary); color: black; border: none; padding: 0.8rem 2rem; border-radius: 50px; margin: 0 0.5rem; cursor: pointer; font-family: 'Orbitron'; font-weight: 700;">
+                TODAS
+            </button>
+            <button class="filterBtn" style="background: transparent; border: 2px solid var(--cyber-blue); color: var(--cyber-blue); padding: 0.8rem 2rem; border-radius: 50px; margin: 0 0.5rem; cursor: pointer;">
+                FRONTEND
+            </button>
+            <button class="filterBtn" style="background: transparent; border: 2px solid var(--primary); color: var(--primary); padding: 0.8rem 2rem; border-radius: 50px; margin: 0 0.5rem; cursor: pointer;">
+                BACKEND
+            </button>
+            <button class="filterBtn" style="background: transparent; border: 2px solid var(--secondary); color: var(--secondary); padding: 0.8rem 2rem; border-radius: 50px; margin: 0 0.5rem; cursor: pointer;">
+                DEVOPS
+            </button>
+            <button class="filterBtn" style="background: transparent; border: 2px solid var(--cyber-pink); color: var(--cyber-pink); padding: 0.8rem 2rem; border-radius: 50px; margin: 0 0.5rem; cursor: pointer;">
+                DATABASES
+            </button>
+        </div>
+        
+        <div id="skillsContainer" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+            <!-- Habilidades se cargan con JS -->
+        </div>
+    </section>
+
+    <!-- EXPERIENCIA PROFESIONAL TIMELINE -->
+    <section class="section" id="experience" style="background: rgba(20, 10, 40, 0.5);">
+        <h2 class="section-title">LINEA DE TIEMPO ÉPICA</h2>
+        
+        <div style="max-width: 900px; margin: 4rem auto; position: relative;">
+            <!-- Línea central -->
+            <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; background: linear-gradient(to bottom, var(--primary), var(--secondary)); transform: translateX(-50%);"></div>
+            
+            <!-- ITEM 1 -->
+            <div style="position: relative; margin-bottom: 4rem; width: 45%; left: 5%;">
+                <div class="timeline-date">2022-Presente</div>
+                <div style="background: rgba(123, 97, 255, 0.2); padding: 2rem; border-radius: 15px; border: 2px solid var(--secondary);">
+                    <h3 style="color: var(--secondary); font-size: 1.8rem; margin-bottom: 0.5rem;">
+                        <i class="fas fa-crown"></i> CHIEF TECH OFFICER
+                    </h3>
+                    <div style="color: var(--primary); font-family: 'Orbitron'; margin-bottom: 1rem;">
+                        NEXUS TECH SOLUTIONS
+                    </div>
+                    <ul style="list-style: none;">
+                        <li><i class="fas fa-rocket" style="color: var(--primary);"></i> Lideré transformación digital de 8 empresas</li>
+                        <li><i class="fas fa-users" style="color: var(--primary);"></i> Gestioné 5 equipos (35+ ingenieros)</li>
+                        <li><i class="fas fa-chart-line" style="color: var(--primary);"></i> +300% growth en 2 años</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- ITEM 2 -->
+            <div style="position: relative; margin-bottom: 4rem; width: 45%; left: 50%;">
+                <div class="timeline-date" style="left: -80px;">2020-2022</div>
+                <div style="background: rgba(0, 255, 136, 0.2); padding: 2rem; border-radius: 15px; border: 2px solid var(--primary);">
+                    <h3 style="color: var(--primary); font-size: 1.8rem; margin-bottom: 0.5rem;">
+                        <i class="fas fa-chess-king"></i> SENIOR ENGINEERING MANAGER
+                    </h3>
+                    <div style="color: var(--primary); font-family: 'Orbitron'; margin-bottom: 1rem;">
+                        QUANTUM DEVELOPMENT STUDIOS
+                    </div>
+                    <ul style="list-style: none;">
+                        <li><i class="fas fa-server" style="color: var(--primary);"></i> Arquitectura de microservicios para 2M usuarios</li>
+                        <li><i class="fas fa-bolt" style="color: var(--primary);"></i> Reduje latencia en 65%</li>
+                        <li><i class="fas fa-graduation-cap" style="color: var(--primary);"></i> Mentoré a 15+ desarrolladores senior</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- ITEM 3 -->
+            <div style="position: relative; margin-bottom: 4rem; width: 45%; left: 5%;">
+                <div class="timeline-date">2018-2020</div>
+                <div style="background: rgba(0, 204, 255, 0.2); padding: 2rem; border-radius: 15px; border: 2px solid var(--cyber-blue);">
+                    <h3 style="color: var(--cyber-blue); font-size: 1.8rem; margin-bottom: 0.5rem;">
+                        <i class="fas fa-code"></i> FULL-STACK TECH LEAD
+                    </h3>
+                    <div style="color: var(--cyber-blue); font-family: 'Orbitron'; margin-bottom: 1rem;">
+                        DRAGON REALMS NETWORK
+                    </div>
+                    <ul style="list-style: none;">
+                        <li><i class="fas fa-gamepad" style="color: var(--cyber-blue);"></i> Desarrollé arquitectura para 85K jugadores concurrentes</li>
+                        <li><i class="fas fa-shield-alt" style="color: var(--cyber-blue);"></i> Sistema anti-cheat con machine learning</li>
+                        <li><i class="fas fa-coins" style="color: var(--cyber-blue);"></i> Economía estable con 0 inflación en 2 años</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROYECTOS DESTACADOS -->
+    <section class="section" id="projects">
+        <h2 class="section-title">PROYECTOS LEGENDARIOS</h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-top: 3rem;">
+            <!-- PROYECTO 1 -->
+            <div style="background: linear-gradient(135deg, rgba(0,255,136,0.1), rgba(123,97,255,0.1)); border-radius: 20px; padding: 2rem; border: 2px solid var(--primary); position: relative; overflow: hidden;">
+                <div style="position: absolute; top: 10px; right: 10px; background: var(--gold); color: black; padding: 0.3rem 1rem; border-radius: 20px; font-family: 'Orbitron'; font-size: 0.8rem;">
+                    <i class="fas fa-star"></i> FEATURED
+                </div>
+                <div style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <h3 style="color: var(--primary); font-size: 1.8rem; margin-bottom: 1rem;">HYPERION AI MANAGER</h3>
+                <p style="margin-bottom: 1.5rem; opacity: 0.9;">Sistema de IA que gestiona automáticamente equipos de desarrollo, asignando tareas, detectando bottlenecks y optimizando workflows.</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
+                    <span style="background: rgba(0,255,136,0.2); color: var(--primary); padding: 0.3rem 0.8rem; border-radius: 20px;">Python</span>
+                    <span style="background: rgba(123,97,255,0.2); color: var(--secondary); padding: 0.3rem 0.8rem; border-radius: 20px;">TensorFlow</span>
+                    <span style="background: rgba(0,204,255,0.2); color: var(--cyber-blue); padding: 0.3rem 0.8rem; border-radius: 20px;">React</span>
+                </div>
+                <div style="color: var(--primary);">
+                    <i class="fas fa-chart-line"></i> RESULTADO: +40% productividad en equipos
+                </div>
+            </div>
+            
+            <!-- PROYECTO 2 -->
+            <div style="background: linear-gradient(135deg, rgba(123,97,255,0.1), rgba(255,0,255,0.1)); border-radius: 20px; padding: 2rem; border: 2px solid var(--secondary);">
+                <div style="font-size: 3rem; color: var(--secondary); margin-bottom: 1rem;">
+                    <i class="fas fa-server"></i>
+                </div>
+                <h3 style="color: var(--secondary); font-size: 1.8rem; margin-bottom: 1rem;">QUANTUM DEPLOYMENT SYSTEM</h3>
+                <p style="margin-bottom: 1.5rem; opacity: 0.9;">Plataforma de deployment zero-downtime que maneja 500+ servidores Minecraft simultáneamente con auto-scaling inteligente.</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
+                    <span style="background: rgba(123,97,255,0.2); color: var(--secondary); padding: 0.3rem 0.8rem; border-radius: 20px;">Kubernetes</span>
+                    <span style="background: rgba(255,153,0,0.2); color: var(--aws); padding: 0.3rem 0.8rem; border-radius: 20px;">AWS</span>
+                    <span style="background: rgba(0,204,255,0.2); color: var(--cyber-blue); padding: 0.3rem 0.8rem; border-radius: 20px;">Docker</span>
+                </div>
+                <div style="color: var(--secondary);">
+                    <i class="fas fa-bolt"></i> RESULTADO: 99.99% uptime en 2 años
+                </div>
+            </div>
+            
+            <!-- PROYECTO 3 -->
+            <div style="background: linear-gradient(135deg, rgba(0,204,255,0.1), rgba(0,255,136,0.1)); border-radius: 20px; padding: 2rem; border: 2px solid var(--cyber-blue);">
+                <div style="font-size: 3rem; color: var(--cyber-blue); margin-bottom: 1rem;">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 style="color: var(--cyber-blue); font-size: 1.8rem; margin-bottom: 1rem;">CYBERFORTRESS SECURITY</h3>
+                <p style="margin-bottom: 1.5rem; opacity: 0.9;">Sistema de seguridad multi-layer para servidores gaming que previene DDoS, hacking y exploits en tiempo real.</p>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;">
+                    <span style="background: rgba(0,204,255,0.2); color: var(--cyber-blue); padding: 0.3rem 0.8rem; border-radius: 20px;">C++</span>
+                    <span style="background: rgba(255,85,85,0.2); color: var(--danger); padding: 0.3rem 0.8rem; border-radius: 20px;">Network Security</span>
+                    <span style="background: rgba(255,0,255,0.2); color: var(--cyber-pink); padding: 0.3rem 0.8rem; border-radius: 20px;">Machine Learning</span>
+                </div>
+                <div style="color: var(--cyber-blue);">
+                    <i class="fas fa-shield-check"></i> RESULTADO: 0 breaches críticas en 3 años
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="section" id="contact" style="background: linear-gradient(135deg, rgba(10,10,20,0.9), rgba(30,10,40,0.9));">
+        <h2 class="section-title">¿LISTO PARA TRABAJAR JUNTOS?</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; font-size: 1.5rem; color: var(--primary);">
+            <i class="fas fa-comment-dots"></i> Contrátame y llevemos tu proyecto al siguiente nivel
+        </p>
+        
+        <div style="max-width: 800px; margin: 0 auto; background: rgba(255,255,255,0.05); padding: 3rem; border-radius: 20px; border: 2px solid var(--primary);">
+            <form id="contactForm">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                    <div>
+                        <label style="display: block; color: var(--primary); margin-bottom: 0.5rem; font-family: 'Orbitron';">TU NOMBRE</label>
+                        <input type="text" style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.1); border: 1px solid var(--primary); border-radius: 10px; color: white; font-size: 1rem;" placeholder="Ej: CEO de Empresa" required>
+                    </div>
+                    <div>
+                        <label style="display: block; color: var(--primary); margin-bottom: 0.5rem; font-family: 'Orbitron';">TU EMAIL</label>
+                        <input type="email" style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.1); border: 1px solid var(--primary); border-radius: 10px; color: white; font-size: 1rem;" placeholder="ejemplo@empresa.com" required>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <label style="display: block; color: var(--primary); margin-bottom: 0.5rem; font-family: 'Orbitron';">TIPO DE PROYECTO</label>
+                    <select style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.1); border: 1px solid var(--primary); border-radius: 10px; color: white; font-size: 1rem;" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="management">Gestión de Equipo Técnico</option>
+                        <option value="development">Desarrollo Full-Stack</option>
+                        <option value="architecture">Arquitectura de Sistemas</option>
+                        <option value="mc">Servidores Minecraft</option>
+                        <option value="consulting">Consultoría Estratégica</option>
+                    </select>
+                </div>
+                
+                <div style="margin-bottom: 2rem;">
+                    <label style="display: block; color: var(--primary); margin-bottom: 0.5rem; font-family: 'Orbitron';">MENSAJE</label>
+                    <textarea style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.1); border: 1px solid var(--primary); border-radius: 10px; color: white; font-size: 1rem; min-height: 150px;" placeholder="Describe tu proyecto, presupuesto y timeline..." required></textarea>
+                </div>
+                
+                <button type="submit" style="width: 100%; background: linear-gradient(45deg, var(--primary), var(--secondary)); border: none; padding: 1.5rem; border-radius: 10px; color: black; font-family: 'Orbitron'; font-weight: 900; font-size: 1.2rem; cursor: pointer; transition: var(--transition);">
+                    <i class="fas fa-paper-plane"></i> ENVIAR MENSAJE ÉPICO
+                </button>
+            </form>
+            
+            <div style="margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); text-align: center;">
+                <div style="font-size: 1.2rem; color: var(--primary); margin-bottom: 1rem;">
+                    <i class="fas fa-bolt"></i> RESPUESTA EN MENOS DE 24 HORAS
+                </div>
+                <div style="display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
+                    <a href="#" style="color: var(--cyber-blue); text-decoration: none;">
+                        <i class="fab fa-discord"></i> Discord: fabrizio_dev
+                    </a>
+                    <a href="#" style="color: var(--primary); text-decoration: none;">
+                        <i class="fas fa-envelope"></i> fabrizio@legendary.dev
+                    </a>
+                    <a href="#" style="color: var(--secondary); text-decoration: none;">
+                        <i class="fab fa-whatsapp"></i> +1 (555) TECH-GOD
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="background: rgba(10,10,20,0.95); padding: 3rem 2rem; text-align: center; border-top: 3px solid var(--primary);">
+        <div style="font-size: 2.5rem; color: var(--primary); margin-bottom: 1rem;">
+            <i class="fas fa-code"></i>
+        </div>
+        <div style="font-family: 'Orbitron'; font-size: 1.5rem; color: var(--primary); margin-bottom: 1rem;">
+            FABRIZIO "THE ARCHITECT" P.
+        </div>
+        <div style="max-width: 600px; margin: 0 auto 2rem; color: var(--light); opacity: 0.8;">
+            Full-Stack Engineering Manager especializado en liderar equipos técnicos, arquitectura de sistemas escalables y desarrollo de soluciones de alto impacto.
+        </div>
+        
+        <div style="display: flex; justify-content: center; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+            <a href="#" style="width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary); text-decoration: none; transition: var(--transition);">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="#" style="width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary); text-decoration: none; transition: var(--transition);">
+                <i class="fab fa-linkedin"></i>
+            </a>
+            <a href="#" style="width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary); text-decoration: none; transition: var(--transition);">
+                <i class="fab fa-discord"></i>
+            </a>
+            <a href="#" style="width: 50px; height: 50px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--primary); text-decoration: none; transition: var(--transition);">
+                <i class="fas fa-file-pdf"></i>
+            </a>
+        </div>
+        
+        <div style="color: var(--light); opacity: 0.6; font-size: 0.9rem;">
+            &copy; 2024 FABRIZIO P. - TODOS LOS DERECHOS RESERVADOS. 
+            <div style="margin-top: 0.5rem;">
+                <i class="fas fa-heart" style="color: var(--danger);"></i> Hecho con código, café y pura actitud.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DATOS DE HABILIDADES
+        const skillsData = [
+            { name: "React", icon: "fab fa-react", level: 98, category: "frontend", color: "#61dafb" },
+            { name: "Node.js", icon: "fab fa-node-js", level: 96, category: "backend", color: "#339933" },
+            { name: "Python", icon: "fab fa-python", level: 94, category: "backend", color: "#3776ab" },
+            { name: "AWS", icon: "fab fa-aws", level: 95, category: "devops", color: "#ff9900" },
+            { name: "Docker", icon: "fab fa-docker", level: 97, category: "devops", color: "#2496ed" },
+            { name: "Kubernetes", icon: "fas fa-ship", level: 92, category: "devops", color: "#326ce5" },
+            { name: "Java", icon: "fab fa-java", level: 88, category: "backend", color: "#007396" },
+            { name: "MongoDB", icon: "fas fa-database", level: 93, category: "databases", color: "#47a248" },
+            { name: "PostgreSQL", icon: "fas fa-database", level: 90, category: "databases", color: "#336791" },
+            { name: "Redis", icon: "fas fa-database", level: 89, category: "databases", color: "#d82c20" },
+            { name: "GraphQL", icon: "fab fa-graphql", level: 85, category: "backend", color: "#e10098" },
+            { name: "TypeScript", icon: "fas fa-code", level: 96, category: "frontend", color: "#3178c6" },
+            { name: "Vue.js", icon: "fab fa-vuejs", level: 82, category: "frontend", color: "#41b883" },
+            { name: "Next.js", icon: "fas fa-arrow-right", level: 94, category: "frontend", color: "#000000" },
+            { name: "Terraform", icon: "fas fa-cloud", level: 91, category: "devops", color: "#7b42bc" },
+            { name: "Jenkins", icon: "fab fa-jenkins", level: 87, category: "devops", color: "#d24939" },
+            { name: "Git", icon: "fab fa-git-alt", level: 99, category: "tools", color: "#f05032" },
+            { name: "Linux", icon: "fab fa-linux", level: 98, category: "tools", color: "#fcc624" },
+            { name: "Nginx", icon: "fas fa-server", level: 92, category: "tools", color: "#009639" },
+            { name: "MySQL", icon: "fas fa-database", level: 91, category: "databases", color: "#00758f" }
+        ];
+
+        // CARGAR HABILIDADES
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('skillsContainer');
+            
+            skillsData.forEach(skill => {
+                const badge = document.createElement('div');
+                badge.className = 'skill-badge';
+                badge.dataset.category = skill.category;
+                badge.innerHTML = `
+                    <div style="font-size: 1.5rem; color: ${skill.color};">
+                        <i class="${skill.icon}"></i>
+                    </div>
+                    <div>
+                        <div style="font-weight: 700; font-size: 1.1rem;">${skill.name}</div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.3rem;">
+                            <div style="width: 80px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden;">
+                                <div style="width: ${skill.level}%; height: 100%; background: ${skill.color}; border-radius: 3px;"></div>
+                            </div>
+                            <div style="font-size: 0.8rem; color: ${skill.color};">${skill.level}%</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(badge);
+            });
+
+            // FILTRAR HABILIDADES
+            document.querySelectorAll('.filterBtn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const filter = this.textContent.trim().toUpperCase();
+                    
+                    document.querySelectorAll('.skill-badge').forEach(badge => {
+                        if (filter === 'TODAS' || badge.dataset.category.toUpperCase() === filter) {
+                            badge.style.display = 'flex';
+                        } else {
+                            badge.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            document.getElementById('filterAll').addEventListener('click', function() {
+                document.querySelectorAll('.skill-badge').forEach(badge => {
+                    badge.style.display = 'flex';
+                });
+            });
+
+            // FORMULARIO DE CONTACTO
+            document.getElementById('contactForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ENVIANDO...';
+                submitBtn.disabled = true;
+                
+                // Simular envío
+                setTimeout(() => {
+                    submitBtn.innerHTML = '<i class="fas fa-check"></i> ¡MENSAJE ENVIADO!';
+                    submitBtn.style.background = 'linear-gradient(45deg, #00ff88, #00cc66)';
+                    
+                    // Mostrar mensaje de éxito
+                    alert('¡MENSAJE ÉPICO ENVIADO! 🚀\n\nTe contactaré en menos de 24 horas para discutir tu proyecto.');
+                    
+                    // Resetear después de 3 segundos
+                    setTimeout(() => {
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                        submitBtn.style.background = 'linear-gradient(45deg, var(--primary), var(--secondary))';
+                        this.reset();
+                    }, 3000);
+                }, 2000);
+            });
+
+            // ANIMACIONES DE SCROLL
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observar elementos para animar
+            document.querySelectorAll('.mc-project-card, .certificate-card, .timeline-item').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
